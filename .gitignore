@@ -35,3 +35,6 @@ bobs_broadcast-*.tar
 npm-debug.log
 /assets/node_modules/
 
+# Audio files (don't commit large binaries)
+/priv/audio/*.mp3
+
