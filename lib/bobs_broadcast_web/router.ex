@@ -18,6 +18,7 @@ defmodule BobsBroadcastWeb.Router do
     pipe_through :browser
 
     get "/", PageController, :home
+    live "/radio", RadioLive
   end
 
   # Raw streaming endpoint. No session, no CSRF.
