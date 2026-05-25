@@ -12,9 +12,8 @@ defmodule BobsBroadcast.Application do
       BobsBroadcast.Repo,
       {DNSCluster, query: Application.get_env(:bobs_broadcast, :dns_cluster_query) || :ignore},
       {Phoenix.PubSub, name: BobsBroadcast.PubSub},
-      # Start a worker by calling: BobsBroadcast.Worker.start_link(arg)
-      # {BobsBroadcast.Worker, arg},
-      # Start to serve requests, typically the last entry
+      {Registry, keys: :duplicate, name: BobsBroadcast.Radio.ListenerRegistry},
+      BobsBroadcast.Radio.Broadcaster,
       BobsBroadcastWeb.Endpoint
     ]
 

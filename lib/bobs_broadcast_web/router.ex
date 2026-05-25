@@ -20,10 +20,10 @@ defmodule BobsBroadcastWeb.Router do
     get "/", PageController, :home
   end
 
-  # Other scopes may use custom stacks.
-  # scope "/api", BobsBroadcastWeb do
-  #   pipe_through :api
-  # end
+  # Raw streaming endpoint. No session, no CSRF.
+  scope "/radio", BobsBroadcastWeb do
+    get "/stream", StreamController, :stream
+  end
 
   # Enable LiveDashboard and Swoosh mailbox preview in development
   if Application.compile_env(:bobs_broadcast, :dev_routes) do

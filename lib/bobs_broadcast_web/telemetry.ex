@@ -79,15 +79,25 @@ defmodule BobsBroadcastWeb.Telemetry do
       summary("vm.memory.total", unit: {:byte, :kilobyte}),
       summary("vm.total_run_queue_lengths.total"),
       summary("vm.total_run_queue_lengths.cpu"),
-      summary("vm.total_run_queue_lengths.io")
+      summary("vm.total_run_queue_lengths.io"),
+
+      # Radio Streaming Metrics
+      counter("radio.broadcaster.chunk.count"),
+      summary("radio.broadcaster.chunk.size", unit: :byte),
+      last_value("radio.listener.total"),
+      counter("radio.listener.connect.count"),
+      counter("radio.listener.disconnect.count")
     ]
   end
 
   defp periodic_measurements do
     [
-      # A module, function and arguments to be invoked periodically.
-      # This function must call :telemetry.execute/3 and a metric must be added above.
-      # {BobsBroadcastWeb, :count_users, []}
+      {__MODULE__, :measure_radio_listeners, []}
     ]
+  end
+
+  def measure_radio_listeners do
+    count = Registry.count(BobsBroadcast.Radio.ListenerRegistry)
+    :telemetry.execute([:radio, :listener], %{total: count}, %{})
   end
 end
